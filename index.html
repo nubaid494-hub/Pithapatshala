@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pitha Pathshala - Admin Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-fontawesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --accent: #f43f5e;
+            --accent-hover: #e11d48;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --success: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            padding: 12px;
+            padding-bottom: 40px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* --- TITLE HEADER --- */
+        header {
+            background: linear-gradient(135deg, var(--bg-card), #111827);
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        header h1 span {
+            color: var(--accent);
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-top: 2px;
+        }
+
+        /* --- STATS DISPLAY GRID --- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .stat-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .stat-box p {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .stat-box h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-light);
+        }
+
+        /* --- MAIN FORM HUB --- */
+        .box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .box h2 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 6px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border);
+            color: var(--text-light);
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--accent);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        /* --- ACTIONS BUTTON SYSTEM --- */
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            color: white;
+        }
+
+        .btn-accent { background: var(--accent); }
+        .btn-accent:hover { background: var(--accent-hover); }
+        
+        .btn-util { background: #334155; font-size: 12px; padding: 8px; }
+        
+        .delete-btn {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            padding: 6px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        /* --- TOOLBAR UTILITIES --- */
+        .toolbar {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-container input {
+            width: 100%;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            color: var(--text-light);
+            padding: 10px 10px 10px 32px;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .search-container i {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .util-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        /* --- RESPONSIVE LIST VIEW --- */
+        .product-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .product-card {
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .product-icon {
+            font-size: 24px;
+            background: var(--bg-card);
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .p-title {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .p-meta {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .badge {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .empty-text {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 20px 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <header>
+        <h1>পিঠা পাঠশালা <span>Admin Hub</span></h1>
+        <p>Mobile Optimized Inventory Dashboard</p>
+    </header>
+
+    <div class="stats-grid">
+        <div class="stat-box">
+            <p>Total Items</p>
+            <h3 id="stat-count">0</h3>
+        </div>
+        <div class="stat-box">
+            <p>Avg Price</p>
+            <h3>৳<span id="stat-avg">0</span></h3>
+        </div>
+        <div class="stat-box">
+            <p>Store Status</p>
+            <h3 style="color: var(--success); font-size: 14px; padding-top: 3px;"><i class="fa-solid fa-circle-check"></i> Open</h3>
+        </div>
+    </div>
+
+    <div class="box">
+        <h2><i class="fa-solid fa-plus-circle" style="color:var(--accent);"></i> Add New Product</h2>
+        
+        <div class="form-group">
+            <label>Pitha Product Name</label>
+            <input type="text" id="pName" placeholder="e.g., Luxury Bhapa Pitha">
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Price (৳)</label>
+                <input type="number" id="pPrice" placeholder="50">
+            </div>
+            <div class="form-group">
+                <label>Category Group</label>
+                <select id="pCat">
+                    <option value="Steamed">Steamed / ভাপা</option>
+                    <option value="Fried">Fried / ভাজা</option>
+                    <option value="Syrup">Syrup / রসালো</option>
+                    <option value="Frozen">Frozen Box</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Menu Icon Display</label>
+            <select id="pImg">
+                <option value="🥞">🥞 Classic Pancake style</option>
+                <option value="🥟">🥟 Steamed Dumpling style</option>
+                <option value="🍩">🍩 Fried Sweet style</option>
+            </select>
+        </div>
+
+        <button class="btn btn-accent" onclick="addNewProduct()"><i class="fa-solid fa-cloud-arrow-up"></i> Publish To Live Store</button>
+    </div>
+
+    <div class="box">
+        <h2><i class="fa-solid fa-layer-group" style="color:#3b82f6;"></i> Live Menu List</h2>
+        
+        <div class="toolbar">
+            <div class="search-container">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchBar" oninput="displayProducts()" placeholder="Search your items instantly...">
+            </div>
+            <div class="util-grid">
+                <button class="btn btn-util" onclick="exportDatabase()"><i class="fa-solid fa-download"></i> Save Backup</button>
+                <button class="btn btn-util" onclick="window.print()"><i class="fa-solid fa-print"></i> Print Menu</button>
+            </div>
+        </div>
+
+        <div class="product-list" id="productContainer"></div>
+    </div>
+
+</div>
+
+<script>
+    // Runs automatically the moment your phone page loads up
+    window.onload = function() {
+        let currentDB = JSON.parse(localStorage.getItem('pitha_live_db'));
+        
+        // Seed initial items if database is totally clean so the layout is never empty
+        if (!currentDB || Object.keys(currentDB).length === 0) {
+            const defaultMenu = {
+                'seed_1': {name: 'Chitoi Pitha', price: 30, cat: 'Steamed', img: '🥟'},
+                'seed_2': {name: 'Shahi Patishapta', price: 60, cat: 'Frozen', img: '🥞'}
+            };
+            localStorage.setItem('pitha_live_db', JSON.stringify(defaultMenu));
+        }
+        displayProducts();
+    };
+
+    // FORM SAVE BUTTON WORKING ACTION
+    function addNewProduct() {
+        const name = document.getElementById('pName').value.trim();
+        const price = document.getElementById('pPrice').value.trim();
+        const cat = document.getElementById('pCat').value;
+        const img = document.getElementById('pImg').value;
+
+        if (name === "" || price === "") {
+            alert("Please enter a name and a valid price before publishing!");
+            return;
+        }
+
+        // Generate a clean, crash-proof unique key
+        const uniqueKey = 'pitha_' + Date.now();
+        let db = JSON.parse(localStorage.getItem('pitha_live_db')) || {};
+
+        // Assign user choices to the database array map
+        db[uniqueKey] = {
+            name: name,
+            price: Math.abs(parseInt(price, 10)) || 0,
+            cat: cat,
+            img: img
+        };
+
+        // Write directly to local database
+        localStorage.setItem('pitha_live_db', JSON.stringify(db));
+
+        // Wipe fields empty for next entry
+        document.getElementById('pName').value = '';
+        document.getElementById('pPrice').value = '';
+
+        // Re-render display instantly
+        displayProducts();
+    }
+
+    // DYNAMIC RENDERING AND SEARCH SYSTEM
+    function displayProducts() {
+        const container = document.getElementById('productContainer');
+        const searchInput = document.getElementById('searchBar').value.toLowerCase();
+        container.innerHTML = '';
+
+        let db = JSON.parse(localStorage.getItem('pitha_live_db')) || {};
+        let keys = Object.keys(db);
+
+        let totalCount = 0;
+        let totalPriceSum = 0;
+        let matchedItemCount = 0;
+
+        keys.forEach((key) => {
+            const item = db[key];
+
+            // Always update global statistics counters
+            totalCount++;
+            totalPriceSum += item.price;
+
+            // Search filter validation escape check
+            if (searchInput && !item.name.toLowerCase().includes(searchInput) && !item.cat.toLowerCase().includes(searchInput)) {
+                return;
+            }
+
+            matchedItemCount++;
+
+            // Insert clean mobile product box blocks layout elements
+            container.innerHTML += `
+                <div class="product-card">
+                    <div class="product-info">
+                        <div class="product-icon">${item.img || '🥞'}</div>
+                        <div>
+                            <div class="p-title">${item.name}</div>
+                            <div class="p-meta">৳${item.price} • <span class="badge">${item.cat}</span></div>
+                        </div>
+                    </div>
+                    <button class="delete-btn" onclick="deleteProduct('${key}')">
+                        <i class="fa-solid fa-trash-can"></i> Delete
+                    </button>
+                </div>
+            `;
+        });
+
+        // Set math values into metrics dashboard interface widgets
+        document.getElementById('stat-count').innerText = totalCount;
+        document.getElementById('stat-avg').innerText = totalCount > 0 ? Math.round(totalPriceSum / totalCount) : 0;
+
+        // Render clean structural notice if list contains nothing
+        if (matchedItemCount === 0) {
+            container.innerHTML = '<div class="empty-text"><i class="fa-solid fa-folder-open"></i><br>No matching items found.</div>';
+        }
+    }
+
+    // DELETE BUTTON WORKING ACTION
+    function deleteProduct(targetId) {
+        if (confirm("Are you sure you want to remove this item from your Pithapathshala shop list?")) {
+            let db = JSON.parse(localStorage.getItem('pitha_live_db')) || {};
+            delete db[targetId];
+            localStorage.setItem('pitha_live_db', JSON.stringify(db));
+            displayProducts();
+        }
+    }
+
+    // DATA BACKUP FILE EXPORT BUTTON ACTION
+    function exportDatabase() {
+        let rawDataStr = localStorage.getItem('pitha_live_db') || '{}';
+        let blob = new Blob([rawDataStr], {type: 'application/json'});
+        let element = document.createElement('a');
+        element.href = URL.createObjectURL(blob);
+        element.download = 'pitha_menu_backup_' + new Date().toISOString().slice(0,10) + '.json';
+        element.click();
+    }
+</script>
+
+</body>
+  </html>
